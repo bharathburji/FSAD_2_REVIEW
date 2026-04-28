@@ -9,6 +9,8 @@ import {
 
 ChartJS.register(BarElement, CategoryScale, LinearScale);
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8084";
+
 function Assessment({ setResult }) {
 
   const [education, setEducation] = useState(""); // 🔥 NEW
@@ -87,7 +89,7 @@ function Assessment({ setResult }) {
     }));
 
     try {
-      const res = await fetch("http://localhost:8084/ai/analyze", {
+      const res = await fetch(`${API_URL}/ai/analyze`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

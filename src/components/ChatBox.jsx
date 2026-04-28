@@ -1,5 +1,7 @@
 import React, { useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8084";
+
 function ChatBox() {
   const [message, setMessage] = useState("");
   const [chat, setChat] = useState([]);
@@ -12,7 +14,7 @@ function ChatBox() {
     const userMsg = { sender: "user", text: message };
 
     try {
-      const res = await fetch("http://localhost:8084/ai/chat", {
+      const res = await fetch(`${API_URL}/ai/chat`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json"

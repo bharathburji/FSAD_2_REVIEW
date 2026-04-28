@@ -1,6 +1,8 @@
 import React, { useState } from "react";
 import { motion } from "framer-motion";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8084";
+
 function Auth({ setIsLoggedIn }) {
 
   const [isLogin, setIsLogin] = useState(true);
@@ -19,7 +21,7 @@ function Auth({ setIsLoggedIn }) {
   // 🔐 LOGIN
   const login = async () => {
     try {
-      const res = await fetch("http://localhost:8084/student/login", {
+      const res = await fetch(`${API_URL}/student/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -28,10 +30,11 @@ function Auth({ setIsLoggedIn }) {
         })
       });
 
-      const token = await res.text();
+      const result = await res.json();
 
-      if (token && token !== "Invalid credentials") {
-        localStorage.setItem("token", token);
+      if (result && result.token) {
+        localStorage.setItem("token", result.token);
+        localStorage.setItem("studentId", result.studentId);
         setIsLoggedIn(true);
       } else {
         alert("Invalid credentials");
@@ -44,7 +47,7 @@ function Auth({ setIsLoggedIn }) {
   // 📝 REGISTER
   const register = async () => {
     try {
-      await fetch("http://localhost:8084/student/register", {
+      await fetch(`${API_URL}/student/register`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)

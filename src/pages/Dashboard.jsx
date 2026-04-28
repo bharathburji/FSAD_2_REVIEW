@@ -8,6 +8,8 @@ import History from "./History.jsx";
 import Admin from "../components/Admin.jsx";
 import SkillChart from "../components/SkillChart.jsx";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8084";
+
 function Dashboard() {
 
   const [page, setPage] = useState("dashboard");
@@ -23,7 +25,7 @@ function Dashboard() {
       return;
     }
 
-    fetch(`http://localhost:8084/student/dashboard/${studentId}`)
+    fetch(`${API_URL}/student/dashboard/${studentId}`)
       .then(res => res.json())
       .then(data => {
         console.log("Dashboard Data:", data); // 🔍 debug

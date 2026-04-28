@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8084";
+
 function History() {
 
   const [data, setData] = useState([]);
@@ -7,7 +9,7 @@ function History() {
   useEffect(() => {
     const studentId = localStorage.getItem("studentId");
 
-    fetch(`http://localhost:8081/ai/history/${studentId}`)
+    fetch(`${API_URL}/ai/history/${studentId}`)
       .then(res => res.json())
       .then(setData);
   }, []);

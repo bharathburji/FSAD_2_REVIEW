@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://localhost:8084";
+
 function Admin() {
   const [q, setQ] = useState("");
 
   const add = async () => {
-    await fetch("http://localhost:8081/admin/add-question", {
+    await fetch(`${API_URL}/ai/admin/add-question`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ question: q })
